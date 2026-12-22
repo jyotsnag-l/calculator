@@ -196,6 +196,13 @@ def calculate(req: CalculationRequest):
 
 @app.get("/divide")
 def divide(a: float, b: float):
+    # Catch ZeroDivisionError to return a clean HTTP response.
+    try:
+        result = a / b
+    except ZeroDivisionError as e:
+        raise HTTPException(status_code=400, detail="Division by zero is not allowed") from e
+    return {"result": result}
+def divide(a: float, b: float):
     # Validate divisor to avoid unhandled ZeroDivisionError.
     # If b is zero we raise a clear HTTP 400 error instead of letting the exception bubble up.
     if b == 0:
