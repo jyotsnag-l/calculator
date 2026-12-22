@@ -209,7 +209,20 @@ def _validate_nonzero_denominator(b: float) -> None:
         raise HTTPException(status_code=400, detail="Denominator cannot be zero")
     # Validate denominator before performing division.
     _validate_nonzero_denominator(b)
-    return {"result": a / b}
+    
+# ---------------------------------------------------------------------------
+# Helper utilities
+# ---------------------------------------------------------------------------
+def safe_divide(a: float, b: float) -> float:
+    """Return a / b, raising an HTTPException for a zero divisor.
+
+    This centralises the validation logic so that any future endpoints can
+    reuse the same behaviour without duplicating checks.
+    """
+    if b == 0:
+        raise HTTPException(status_code=400, detail="Division by zero is not allowed")
+    return a / b
+    return {"result": safe_divide(a, b)}
 def divide(a: float, b: float):
         if b == 0:
         raise HTTPException(status_code=400, detail="Division by zero is not allowed")
