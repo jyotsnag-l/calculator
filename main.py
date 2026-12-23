@@ -209,6 +209,8 @@ def _validate_nonzero_denominator(b: float) -> None:
         raise HTTPException(status_code=400, detail="Denominator cannot be zero")
     # Validate denominator before performing division.
     _validate_nonzero_denominator(b)
+        if b == 0:
+        raise HTTPException(status_code=400, detail="Division by zero is not allowed.")
     return {"result": a / b}
 def divide(a: float, b: float):
         if b == 0:
